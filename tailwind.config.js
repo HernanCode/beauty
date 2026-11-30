@@ -1,9 +1,9 @@
 /**
- * Tokens trasladados desde design-tokens.json.
+ * Tokens trasladados desde design-tokens.json (identidad KOOL Center).
  * Los nombres siguen la ruta del token original para que cada clase sea trazable.
  */
 export default {
-  content: ['./index.html', './src/**/*.{js,html}'],
+  content: ['./index.html', './cal.html', './src/**/*.{js,html}'],
   theme: {
     screens: {
       sm: '640px',
@@ -15,70 +15,48 @@ export default {
     extend: {
       colors: {
         background: {
-          base: '#E8DFD0',
-          muted: '#D6CDBF',
-          inverse: '#1F1814',
+          base: '#FFFFFF',
+          blush: '#EFD8CF',
+          muted: '#F4E9E3',
+          inverse: '#111111',
         },
         text: {
-          primary: '#2B221C',
-          secondary: '#4A3D34',
-          ondark: '#EFE7DA',
+          primary: '#111111',
+          secondary: '#5B5552',
+          ondark: '#FFFFFF',
         },
         accent: {
-          star: '#6B4733',
+          primary: '#D79685',
+          deep: '#C07E6C',
         },
         border: {
-          hairline: 'rgba(43, 34, 28, 0.15)',
-          'hairline-dark': 'rgba(239, 231, 218, 0.30)',
+          hairline: 'rgba(17, 17, 17, 0.14)',
+          'hairline-dark': 'rgba(255, 255, 255, 0.22)',
         },
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Cormorant', '"Times New Roman"', 'serif'],
-        label: ['"Hanken Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Aeonik', 'Arial', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'display-xl': ['clamp(3.5rem, 7.3vw, 8.75rem)', { lineHeight: '0.95', letterSpacing: '-0.01em' }],
-        'display-l': ['clamp(2.5rem, 4.2vw, 5rem)', { lineHeight: '0.92', letterSpacing: '-0.01em' }],
-        lead: ['19px', { lineHeight: '1.32', letterSpacing: '0' }],
-        'hero-paragraph': ['20px', { lineHeight: '1.28', letterSpacing: '0' }],
-        logo: ['24px', { lineHeight: '1', letterSpacing: '-0.01em' }],
-        nav: ['17px', { lineHeight: '1', letterSpacing: '0' }],
-        'card-title': ['30px', { lineHeight: '1.05', letterSpacing: '0' }],
-        'card-meta': ['15px', { lineHeight: '1.3', letterSpacing: '0' }],
-        'card-price': ['19px', { lineHeight: '1.2', letterSpacing: '0' }],
-        label: ['11.5px', { lineHeight: '1.4', letterSpacing: '0.08em' }],
-        'rating-value': ['56px', { lineHeight: '1', letterSpacing: '0' }],
-        'rating-scale': ['15px', { lineHeight: '1', letterSpacing: '0' }],
-        'rating-title': ['17px', { lineHeight: '1.2', letterSpacing: '0' }],
-        'rating-meta': ['11px', { lineHeight: '1.3', letterSpacing: '0' }],
+        'display-xl': ['clamp(3rem, 7.2vw, 8rem)', { lineHeight: '0.92', letterSpacing: '-0.02em' }],
+        'display-l': ['clamp(2.25rem, 4.4vw, 4.5rem)', { lineHeight: '0.96', letterSpacing: '-0.015em' }],
+        'display-m': ['clamp(1.75rem, 2.6vw, 2.5rem)', { lineHeight: '1', letterSpacing: '-0.01em' }],
+        lead: ['19px', { lineHeight: '1.5' }],
+        body: ['16px', { lineHeight: '1.6' }],
       },
       spacing: {
-        gutter: '32px',
-        header: '86px',
-        corner: '32px',
-      },
-      maxWidth: {
-        lead: '460px',
-        'hero-paragraph': '240px',
+        gutter: '40px',
+        header: '88px',
       },
       borderRadius: {
         none: '0',
       },
       boxShadow: {
-        header: '0 1px 0 rgba(43, 34, 28, 0.15)',
+        none: 'none',
       },
       transitionTimingFunction: {
         'out-expo': 'cubic-bezier(0.22, 1, 0.36, 1)',
         'in-out-quart': 'cubic-bezier(0.76, 0, 0.24, 1)',
-      },
-      transitionDuration: {
-        300: '300ms',
-        400: '400ms',
-        500: '500ms',
-        600: '600ms',
-        800: '800ms',
-        1000: '1000ms',
-        1200: '1200ms',
       },
     },
   },

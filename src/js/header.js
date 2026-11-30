@@ -119,9 +119,8 @@ export function initHeader() {
       // Se desplaza después de cerrar el panel para que Lenis recupere el scroll.
       requestAnimationFrame(() => {
         if (window.__lenis) {
-          const headerHeight =
-            parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 86;
-          window.__lenis.scrollTo(target, { offset: -headerHeight, force: true });
+          // Lenis ya respeta el scroll-padding-top del documento.
+          window.__lenis.scrollTo(target, { force: true });
         } else {
           target.scrollIntoView({ block: 'start' });
         }

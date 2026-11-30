@@ -1,30 +1,31 @@
 import '../styles.css';
 import '../cal.css';
 
+// [REEMPLAZAR] Los slugs deben coincidir con los tipos de evento reales de Cal.com.
 const SERVICES = [
   {
-    slug: 'tratamiento-facial',
-    name: 'Tratamiento facial',
-    duration: '50 min',
-    description: 'Limpieza e hidratación facial relajante.',
+    slug: 'reunion-comercial',
+    name: 'Reunión comercial',
+    duration: 'Desde 110 € · media jornada',
+    description: 'Sala privada con pantalla, audio, wifi y limpieza.',
   },
   {
-    slug: 'coloracion-y-mechas',
-    name: 'Coloración y mechas',
-    duration: '120 min',
-    description: 'Coloración completa o mechas, con asesoramiento de color.',
+    slug: 'formacion-peluqueria',
+    name: 'Formación de peluquería',
+    duration: 'Desde 300 € · media jornada',
+    description: 'Sala equipada con 5 puestos, 2 lavacabezas y espejos.',
   },
   {
-    slug: 'manicura-y-pedicura',
-    name: 'Manicura y pedicura',
-    duration: '60 min',
-    description: 'Manicura y pedicura con esmaltado.',
+    slug: 'taller-creativo',
+    name: 'Taller creativo',
+    duration: 'Desde 110 € · media jornada',
+    description: 'Espacio adaptable a cualquier disciplina o taller.',
   },
   {
-    slug: 'corte-de-pelo',
-    name: 'Corte de pelo',
-    duration: '45 min',
-    description: 'Corte personalizado con lavado y peinado.',
+    slug: 'formacion-empresa',
+    name: 'Formación de empresa',
+    duration: 'Desde 110 € · media jornada',
+    description: 'Presentaciones, formación de equipos y coffee corner.',
   },
 ];
 
@@ -87,46 +88,46 @@ if (!booking || !servicesElement || !placeholder || !embedHost || !calendarEleme
     theme: 'light',
     cssVarsPerTheme: {
       light: {
-        'cal-brand': '#6B4733',
-        'cal-brand-emphasis': '#4A3D34',
-        'cal-brand-text': '#EFE7DA',
-        'cal-brand-subtle': '#D6CDBF',
-        'cal-brand-accent': '#EFE7DA',
+        'cal-brand': '#D79685',
+        'cal-brand-emphasis': '#C07E6C',
+        'cal-brand-text': '#111111',
+        'cal-brand-subtle': '#EFD8CF',
+        'cal-brand-accent': '#EFD8CF',
 
-        'cal-text': '#2B221C',
-        'cal-text-emphasis': '#2B221C',
-        'cal-text-subtle': '#4A3D34',
-        'cal-text-muted': 'rgba(43, 34, 28, 0.55)',
-        'cal-text-inverted': '#EFE7DA',
+        'cal-text': '#111111',
+        'cal-text-emphasis': '#111111',
+        'cal-text-subtle': '#5B5552',
+        'cal-text-muted': 'rgba(17, 17, 17, 0.55)',
+        'cal-text-inverted': '#FFFFFF',
 
-        'cal-text-semantic-info': '#2B221C',
-        'cal-text-semantic-attention': '#6B4733',
-        'cal-text-semantic-error': '#6B4733',
-        'cal-text-info': '#2B221C',
-        'cal-text-success': '#4A3D34',
-        'cal-text-attention': '#6B4733',
-        'cal-text-error': '#6B4733',
+        'cal-text-semantic-info': '#111111',
+        'cal-text-semantic-attention': '#C07E6C',
+        'cal-text-semantic-error': '#C07E6C',
+        'cal-text-info': '#111111',
+        'cal-text-success': '#5B5552',
+        'cal-text-attention': '#C07E6C',
+        'cal-text-error': '#C07E6C',
 
-        'cal-bg': '#E8DFD0',
-        'cal-bg-emphasis': '#D6CDBF',
-        'cal-bg-subtle': '#D6CDBF',
-        'cal-bg-muted': '#CCC2B3',
-        'cal-bg-inverted': '#1F1814',
-        'cal-bg-attention': '#E8DFD0',
-        'cal-bg-error': '#E8DFD0',
+        'cal-bg': '#FFFFFF',
+        'cal-bg-emphasis': '#F4E9E3',
+        'cal-bg-subtle': '#F4E9E3',
+        'cal-bg-muted': '#EFD8CF',
+        'cal-bg-inverted': '#111111',
+        'cal-bg-attention': '#EFD8CF',
+        'cal-bg-error': '#F4E9E3',
 
-        'cal-bg-semantic-info-subtle': '#D6CDBF',
-        'cal-bg-semantic-attention-subtle': '#D6CDBF',
-        'cal-bg-semantic-error-subtle': '#D6CDBF',
+        'cal-bg-semantic-info-subtle': '#F4E9E3',
+        'cal-bg-semantic-attention-subtle': '#F4E9E3',
+        'cal-bg-semantic-error-subtle': '#F4E9E3',
 
-        'cal-border': 'rgba(43, 34, 28, 0.15)',
-        'cal-border-emphasis': 'rgba(43, 34, 28, 0.4)',
-        'cal-border-subtle': 'rgba(43, 34, 28, 0.12)',
-        'cal-border-muted': 'rgba(43, 34, 28, 0.08)',
-        'cal-border-error': 'rgba(43, 34, 28, 0.4)',
-        'cal-border-semantic-error': 'rgba(43, 34, 28, 0.3)',
-        'cal-border-semantic-attention-subtle': 'rgba(43, 34, 28, 0.2)',
-        'cal-border-semantic-error-subtle': 'rgba(43, 34, 28, 0.3)',
+        'cal-border': 'rgba(17, 17, 17, 0.14)',
+        'cal-border-emphasis': 'rgba(17, 17, 17, 0.4)',
+        'cal-border-subtle': 'rgba(17, 17, 17, 0.12)',
+        'cal-border-muted': 'rgba(17, 17, 17, 0.08)',
+        'cal-border-error': 'rgba(17, 17, 17, 0.4)',
+        'cal-border-semantic-error': 'rgba(17, 17, 17, 0.3)',
+        'cal-border-semantic-attention-subtle': 'rgba(17, 17, 17, 0.2)',
+        'cal-border-semantic-error-subtle': 'rgba(17, 17, 17, 0.3)',
 
         'cal-border-booker': 'transparent',
         'cal-border-booker-width': '0px',
@@ -151,7 +152,7 @@ if (!booking || !servicesElement || !placeholder || !embedHost || !calendarEleme
   };
 
   const mountCalendar = (service) => {
-    const namespace = `salon-${service.slug}`;
+    const namespace = `kool-${service.slug}`;
     const containerId = `cal-inline-${service.slug}`;
 
     embedHost.innerHTML = '';
@@ -167,7 +168,9 @@ if (!booking || !servicesElement || !placeholder || !embedHost || !calendarEleme
     Cal.ns[namespace]('ui', uiOptions);
     Cal.ns[namespace]('inline', {
       elementOrSelector: `#${containerId}`,
-      calLink: `${baseLink}/${service.slug}`,
+      // Vista previa: se embebe el perfil de Cal.com. [REEMPLAZAR] por
+      // `${baseLink}/${service.slug}` cuando existan los tipos de evento reales de KOOL Center.
+      calLink: baseLink,
       layout: 'month_view',
     });
 

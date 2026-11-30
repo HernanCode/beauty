@@ -183,6 +183,11 @@
   min-height: 760px;
 }
 
+.cal-preview-note {
+  margin: 0 0 12px;
+  color: var(--color-text-secondary);
+}
+
 .cal-inline iframe {
   display: block;
   width: 100% !important;

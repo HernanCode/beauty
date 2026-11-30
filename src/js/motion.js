@@ -6,11 +6,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
 
-const headerOffset = () => {
-  const value = getComputedStyle(document.documentElement).getPropertyValue('--header-height');
-  return parseFloat(value) || 86;
-};
-
 const initSmoothScroll = () => {
   const lenis = new Lenis({ lerp: 0.1 });
   window.__lenis = lenis;
@@ -37,7 +32,8 @@ const initAnchors = (lenis) => {
       event.preventDefault();
 
       if (lenis) {
-        lenis.scrollTo(target, { offset: -headerOffset(), force: true });
+        // Lenis ya respeta el scroll-padding-top del documento.
+        lenis.scrollTo(target, { force: true });
       } else {
         target.scrollIntoView({ block: 'start' });
       }
@@ -45,69 +41,60 @@ const initAnchors = (lenis) => {
   });
 };
 
+/**
+ * Reveals ligeros con IntersectionObserver: evita crear decenas de
+ * ScrollTriggers y es estable aunque la página cargue con scroll restaurado.
+ */
 const initReveals = () => {
-  const heroLines = gsap.utils.toArray('.hero .line');
-  if (heroLines.length) {
-    // y: 0 limpia el translateY(105%) que viene del CSS (GSAP lo lee en px).
-    gsap.set(heroLines, { yPercent: 105, y: 0 });
-    gsap.to(heroLines, {
+  const blocks = document.querySelectorAll('[data-reveal-block]');
+  const medias = Array.from(document.querySelectorAll('[data-reveal-media]')).filter(
+    (el) => !el.classList.contains('hero-media'),
+  );
+
+  if (!('IntersectionObserver' in window)) {
+    gsap.set(blocks.flatMap((block) => Array.from(block.querySelectorAll('.line'))), {
       yPercent: 0,
       y: 0,
-      duration: 1.2,
-      ease: 'expo.out',
-      stagger: 0.08,
-      delay: 0.1,
+      clearProps: 'transform',
     });
+    return;
   }
 
-  gsap.utils.toArray('[data-reveal-block]').forEach((block) => {
-    const lines = block.querySelectorAll('.line');
-    if (!lines.length) return;
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        obs.unobserve(el);
 
-    gsap.fromTo(
-      lines,
-      { yPercent: 105, y: 0 },
-      {
-        yPercent: 0,
-        y: 0,
-        duration: 1.2,
-        ease: 'expo.out',
-        stagger: 0.08,
-        scrollTrigger: {
-          trigger: block,
-          start: 'top 85%',
-          once: true,
-        },
-      },
-    );
-  });
+        if (el.matches('[data-reveal-block]')) {
+          const lines = el.querySelectorAll('.line');
+          if (lines.length) {
+            gsap.fromTo(
+              lines,
+              { yPercent: 105, y: 0 },
+              { yPercent: 0, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 },
+            );
+          }
+          return;
+        }
 
-  gsap.utils.toArray('[data-reveal-media]').forEach((media) => {
-    const image = media.querySelector('img');
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: media,
-        start: 'top 88%',
-        once: true,
-      },
-    });
+        const image = el.querySelector('img');
+        gsap.fromTo(
+          el,
+          { clipPath: 'inset(8%)' },
+          { clipPath: 'inset(0%)', duration: 1.1, ease: 'expo.out' },
+        );
+        if (image) {
+          gsap.fromTo(image, { scale: 1.12 }, { scale: 1, duration: 1.1, ease: 'expo.out' });
+        }
+      });
+    },
+    { rootMargin: '0px 0px -10% 0px', threshold: 0.01 },
+  );
 
-    timeline.fromTo(
-      media,
-      { clipPath: 'inset(8% 8% 8% 8%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.out' },
-      0,
-    );
-
-    if (image) {
-      timeline.fromTo(
-        image,
-        { scale: 1.15 },
-        { scale: 1, duration: 1.2, ease: 'expo.out' },
-        0,
-      );
-    }
-  });
+  blocks.forEach((el) => observer.observe(el));
+  medias.forEach((el) => observer.observe(el));
 };
 
 const initParallax = () => {
@@ -133,15 +120,10 @@ const initParallax = () => {
 const initHeroExit = () => {
   const hero = document.querySelector('.hero');
   const media = document.querySelector('.hero-media-inner');
-  const content = document.querySelectorAll('.hero-content, .hero-paragraph, .rating-widget');
+  const content = document.querySelectorAll('.hero-content');
   if (!hero) return;
 
-  const trigger = {
-    trigger: hero,
-    start: 'top top',
-    end: 'bottom top',
-    scrub: true,
-  };
+  const trigger = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
 
   if (media) {
     gsap.to(media, { scale: 1.08, ease: 'none', scrollTrigger: trigger });
@@ -169,7 +151,4 @@ export function initMotion() {
   initHeroExit();
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
-  }
 }
