@@ -50,7 +50,7 @@ section{padding:clamp(88px,10vw,160px) 0}
 .hd .mk{width:34px;height:38px}.hr{display:flex;align-items:center;gap:16px;font-size:14px}
 .lg{display:flex;gap:2px}.lg button{all:unset;cursor:pointer;padding:4px 6px;opacity:.5}html:not(.ca) .lg [data-l=es],html.ca .lg [data-l=ca]{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .burger{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center}.burger i{width:22px;height:1px;background:currentColor;box-shadow:0 7px 0 currentColor;transform:translateY(-3px)}
-.hd-offers{display:flex;gap:24px;font-size:14px}
+.hd-offers{display:flex;gap:20px;font-size:13.5px}
 .hd-offers a{opacity:.9;transition:opacity .3s}.hd-offers a:hover{opacity:1}
 .menu{position:fixed;inset:0;z-index:90;background:#2a1712;color:#fff;overflow:hidden;visibility:hidden;opacity:0;clip-path:circle(0 at calc(100% - 44px) 42px);transition:clip-path .8s var(--ease),opacity .5s var(--ease),visibility .5s}
 .menu.o{visibility:visible;opacity:1;clip-path:circle(150% at calc(100% - 44px) 42px)}
@@ -418,6 +418,24 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
 .mcta-btn .ic{width:16px;height:16px}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr}.inc-grid{grid-template-columns:1fr 1fr}.fq{grid-template-columns:1fr}.mcta{display:flex}body{padding-bottom:76px}}
 @media(max-width:600px){.inc-grid{grid-template-columns:1fr}}
+/* hero fotográfico */
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;animation:heroZoom 28s ease-in-out infinite alternate}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.2s var(--ease)}
+.hero-bg img.on{opacity:1}
+@keyframes heroZoom{from{transform:scale(1.03)}to{transform:scale(1.1)}}
+.hero-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,18,14,.86) 0%,rgba(30,18,14,.6) 34%,rgba(30,18,14,.2) 64%,rgba(30,18,14,0) 100%),linear-gradient(0deg,rgba(30,18,14,.72) 0%,rgba(30,18,14,0) 45%)}
+.hero-tl{position:absolute;left:var(--hpad);bottom:clamp(48px,8vh,96px);z-index:3;max-width:min(720px,60vw)}
+.hero-title{margin:0;font-size:clamp(34px,5vw,84px);font-weight:300;line-height:1.02;letter-spacing:-.03em;color:#fff;max-width:15em;text-wrap:balance}
+.hero-title em{font-style:normal;color:#e8b6a1}
+.hero-sub{margin:18px 0 0;font-size:clamp(16px,1.5vw,21px);line-height:1.45;color:rgba(255,255,255,.86);max-width:34em}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-tl .cap-trust{margin-top:18px}
+.hero-title,.hero-sub,.hero-ctas,.hero-tl .cap-trust{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.hero.go .hero-title{opacity:1;transform:none;transition-delay:.15s}
+.hero.go .hero-sub{opacity:1;transform:none;transition-delay:.28s}
+.hero.go .hero-ctas{opacity:1;transform:none;transition-delay:.4s}
+.hero.go .hero-tl .cap-trust{opacity:1;transform:none;transition-delay:.52s}
+@media(max-width:900px){.hero-tl{top:92px;bottom:auto;left:var(--hpad);right:var(--hpad);max-width:none}.hero-ctas{flex-direction:column;align-items:stretch}.hero-ctas .cap-cta{justify-content:center}.hero-bg img{object-position:60% center}}
 </style>
 </head>
 <body>
@@ -450,11 +468,6 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
 
 <header class="hd" id="hd">
   <a href="#inicio" aria-label="KOOL Center"><span class="mk"></span></a>
-  <nav class="hd-offers" aria-label="Ofertas">
-    <a href="#formacion"><span class="es">Formación</span><span class="ca">Formació</span></a>
-    <a href="#tarifas"><span class="es">Alquilar sala</span><span class="ca">Llogar sala</span></a>
-    <a href="#puestos"><span class="es">Puestos</span><span class="ca">Llocs</span></a>
-  </nav>
   <div class="hr">
     <div class="lg"><button data-l="es">ES</button><button data-l="ca">CA</button></div>
     <a class="btn" href="#reserva" style="height:38px"><span class="es">Reservar</span><span class="ca">Reservar</span></a>
@@ -494,36 +507,17 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
 </div>
 
 <section class="hero" id="inicio" data-tone="dark">
-  <canvas id="fluid"></canvas>
-  <div class="bgword" aria-hidden="true"><span id="bgw"></span></div>
-  <div class="stage">
-    <span class="shdw" aria-hidden="true"></span>
-    <div class="objw" id="objw"><div class="obj" id="obj" role="img" aria-label="KOOL Center"></div></div>
-  </div>
-  <div class="cap">
-    <h1 class="cap-title"><span class="es">Tu espacio profesional de belleza en Manresa</span><span class="ca">El teu espai professional de bellesa a Manresa</span></h1>
-    <p class="cap-sub"><span class="es">Forma, enseña o trabaja con tus clientes en un centro equipado.</span><span class="ca">Forma, ensenya o treballa amb els teus clients en un centre equipat.</span></p>
-    <div class="cap-ctas">
+  <div class="hero-bg" aria-hidden="true"><img class="hero-img on" src="public/media/hero-space.webp" alt=""><img class="hero-img" src="public/media/beauty-wide.webp" alt=""><img class="hero-img" src="public/media/inst-peluqueria.webp" alt=""></div>
+  <div class="hero-grad" aria-hidden="true"></div>
+  <div class="hero-tl">
+    <h1 class="hero-title"><span class="es">Tu espacio profesional <em>de belleza</em> en Manresa</span><span class="ca">El teu espai professional <em>de bellesa</em> a Manresa</span></h1>
+    <p class="hero-sub"><span class="es">Fórmate, enseña o trabaja con tus clientes en un centro equipado. Salas desde 110 €.</span><span class="ca">Forma't, ensenya o treballa amb els teus clients en un centre equipat. Sales des de 110 €.</span></p>
+    <div class="hero-ctas">
       <a class="cap-cta primary" href="#formacion"><span class="es">Ver formaciones</span><span class="ca">Veure formacions</span><svg class="ic"><use href="#arr"/></svg></a>
       <a class="cap-cta" href="#tarifas"><span class="es">Alquilar sala</span><span class="ca">Llogar sala</span><svg class="ic"><use href="#arr"/></svg></a>
       <a class="cap-cta" href="#puestos"><span class="es">Reservar un puesto</span><span class="ca">Reservar un lloc</span><svg class="ic"><use href="#arr"/></svg></a>
     </div>
-    <a class="cap-trust" href="https://share.google/RNgjjqHq1PvmFhzaK" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> <b>5,0</b> · <span class="es">Reseñas en Google</span><span class="ca">Ressenyes a Google</span></a>
-  </div>
-  <div class="hero-cardw">
-    <a class="hero-card" href="#espacios" aria-label="El centre — veure espais">
-      <div class="hc-head"><span class="hc-k"><span class="es">El centro</span><span class="ca">El centre</span></span><svg class="ic hc-arrow"><use href="#arr"/></svg></div>
-      <p class="hc-title"><span class="es">Un espacio acogedor, moderno y preparado.</span><span class="ca">Un espai acollidor, modern i preparat.</span></p>
-      <div class="hc-photo">
-        <div class="hc-slides">
-          <figure class="hc-slide is-on"><img src="public/media/inst-sala.webp" alt=""><figcaption><span class="es">Lounge</span><span class="ca">Lounge</span></figcaption></figure>
-          <figure class="hc-slide"><img src="public/media/inst-peluqueria.webp" alt=""><figcaption><span class="es">Tocadores</span><span class="ca">Tocadors</span></figcaption></figure>
-          <figure class="hc-slide"><img src="public/media/inst-recepcion.webp" alt=""><figcaption><span class="es">Recepción</span><span class="ca">Recepció</span></figcaption></figure>
-        </div>
-        <div class="hc-pills"><span><span class="es">Formación</span><span class="ca">Formació</span></span><span><span class="es">Alquiler de sala</span><span class="ca">Lloguer de sala</span></span></div>
-        <div class="hc-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      </div>
-    </a>
+    <a class="cap-trust" href="https://share.google/RNgjjqHq1PvmFhzaK" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> <b>5,0</b> · <span class="es">reseñas de Google</span><span class="ca">ressenyes de Google</span></a>
   </div>
 </section>
 
@@ -679,20 +673,28 @@ const BGWORD='GLOW', PARALLAX=1;
 
 /* logo 3D extrudit (se mantiene: capas apiladas con máscara + translateZ)
    EXT = grosor del bisel extrudido por capa; N = número de capas */
-const obj=$('#obj'),N=22,EXT=2.4;let h='';
+const obj=$('#obj');
+if(obj){const N=22,EXT=2.4;let h='';
 for(let i=N;i>=0;i--){const t=i/N;const c=`rgb(${Math.round(104-52*t)},${Math.round(50-24*t)},${Math.round(40-18*t)})`;
   h+=`<div class="ly${i===0?' f':''}" style="transform:translateZ(${-i*EXT}px);${i?`background:${c}`:''}"></div>`}
-obj.innerHTML=h;
+obj.innerHTML=h;}
 
 /* palabra de fondo + entrada por capas */
 const bgw=$('#bgw'), hero=$('#inicio');
-bgw.textContent=BGWORD;
+if(bgw)bgw.textContent=BGWORD;
 requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('go')));
 setTimeout(()=>hero.classList.add('go'),200);
+/* fondo del hero: crossfade de imágenes */
+(()=>{
+  const imgs=$$('.hero-bg .hero-img');
+  if(imgs.length<2||RM)return;
+  let i=0;
+  setInterval(()=>{i=(i+1)%imgs.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));},6500);
+})();
 
 /* parallax + idle (solo si no hay prefers-reduced-motion);
    rAF se pausa automáticamente cuando la pestaña no es visible */
-if(!RM){
+if(!RM&&obj&&bgw){
   const MAX_R=7, MAX_T=14, L=.08;            // máx. rotación (grados), máx. traslación (px) y suavizado lerp
   let mx=0,my=0, rx=0,ry=0, px=0,py=0, wx=0,wy=0;
   const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -729,13 +731,14 @@ if(!RM){
 })();
 
 /* fluid de color */
-const cv=$('#fluid'),cx=cv.getContext('2d');let W,H;
+const cv=$('#fluid');
+if(cv){const cx=cv.getContext('2d');let W,H;
 const fit=()=>{W=cv.width=Math.round(cv.offsetWidth/3);H=cv.height=Math.round(cv.offsetHeight/3)};fit();addEventListener('resize',fit);
 const bl=[['#d79685',.3,.3],['#a85f4b',.75,.35],['#efd8cf',.55,.75],['#5a2e24',.2,.8],['#c4826f',.85,.8],['#2a1712',.5,.1]];
 const draw=t=>{cx.fillStyle='#2a1712';cx.fillRect(0,0,W,H);cx.filter='blur(22px)';
   bl.forEach((b,i)=>{const x=(b[1]+Math.sin(t/5000+i*1.7)*.18)*W,y=(b[2]+Math.cos(t/6200+i*2.3)*.18)*H,r=Math.max(W,H)*(.32+.06*Math.sin(t/4000+i));
    const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,b[0]);g.addColorStop(1,b[0]+'00');cx.fillStyle=g;cx.fillRect(0,0,W,H)});
-  cx.filter='none';if(!RM)requestAnimationFrame(draw)};requestAnimationFrame(draw);
+  cx.filter='none';if(!RM)requestAnimationFrame(draw)};requestAnimationFrame(draw);}
 
 /* contingut */
 const mods=[['tv','Pantalla de 75"','Pantalla de 75"','Para presentaciones y formaciones.','Per a presentacions i formacions.'],['snd','Sistema de sonido','Sistema de so','Audio en toda la sala.','Àudio a tota la sala.'],['lux','Iluminación profesional','Il·luminació professional','Luz pensada para trabajar.','Llum pensada per treballar.'],
