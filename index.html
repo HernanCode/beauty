@@ -50,10 +50,46 @@ section{padding:clamp(88px,10vw,160px) 0}
 .hd .mk{width:34px;height:38px}.hr{display:flex;align-items:center;gap:16px;font-size:14px}
 .lg{display:flex;gap:2px}.lg button{all:unset;cursor:pointer;padding:4px 6px;opacity:.5}html:not(.ca) .lg [data-l=es],html.ca .lg [data-l=ca]{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .burger{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center}.burger i{width:22px;height:1px;background:currentColor;box-shadow:0 7px 0 currentColor;transform:translateY(-3px)}
-.menu{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;place-items:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
-.menu.o{opacity:1;visibility:visible}.menu nav a{display:block;font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-.03em;transform:translateY(30px);opacity:0;transition:transform .8s var(--ease),opacity .8s,color .3s}
-.menu.o nav a{transform:none;opacity:1}.menu nav a:hover{color:var(--acc)}
-.menu .x{all:unset;cursor:pointer;position:absolute;top:22px;right:var(--pad);font-size:14px}
+.hd-offers{display:flex;gap:24px;font-size:14px}
+.hd-offers a{opacity:.9;transition:opacity .3s}.hd-offers a:hover{opacity:1}
+.menu{position:fixed;inset:0;z-index:90;background:#2a1712;color:#fff;overflow:hidden;visibility:hidden;opacity:0;clip-path:circle(0 at calc(100% - 44px) 42px);transition:clip-path .8s var(--ease),opacity .5s var(--ease),visibility .5s}
+.menu.o{visibility:visible;opacity:1;clip-path:circle(150% at calc(100% - 44px) 42px)}
+.menu::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 55% at 22% 28%,rgba(215,150,133,.38),transparent 70%),radial-gradient(50% 50% at 82% 78%,rgba(168,95,75,.42),transparent 70%)}
+.menu::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--noise);background-size:180px;opacity:.05;mix-blend-mode:soft-light}
+.menu-top{position:absolute;top:16px;left:0;right:0;padding:0 var(--pad);display:flex;justify-content:space-between;align-items:center;z-index:3}
+.menu-x{all:unset;cursor:pointer;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);font-size:13px}
+.menu .lg{color:#fff}
+.menu-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;height:100%;padding:96px var(--pad) 36px;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+.m-eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:14px}
+.m-offers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.m-offer{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14);color:#fff}
+.m-offer:last-of-type{border-bottom:1px solid rgba(255,255,255,.14)}
+.m-num{font-size:12px;letter-spacing:.1em;opacity:.55;padding-top:5px;width:24px;flex:none}
+.m-tt{flex:1}
+.m-h{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:300;line-height:1.05;letter-spacing:-.02em;transition:color .3s}
+.m-d{display:block;font-size:14px;color:rgba(255,255,255,.62);margin-top:4px}
+.m-offer .ic{width:22px;height:22px;opacity:.6;margin-top:8px;transition:transform .4s var(--ease),opacity .3s}
+.m-offer:hover .m-h,.m-offer.on .m-h{color:var(--acc)}
+.m-offer:hover .ic,.m-offer.on .ic{transform:translateX(4px);opacity:1}
+.m-secondary{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:13px;color:rgba(255,255,255,.68)}
+.m-secondary a:hover{color:#fff}
+.m-foot{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.m-wa{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:99px;background:var(--acc);color:#fff;font-size:15px;font-weight:500;transition:background .3s,transform .4s var(--ease)}
+.m-wa:hover{background:var(--acc-d);transform:translateY(-2px)}.m-wa .ic{width:18px;height:18px}
+.m-info{font-size:13px;color:rgba(255,255,255,.66);display:flex;flex-direction:column;gap:3px}
+.m-photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.m-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.m-img.on{opacity:1;transform:none}
+.m-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,13,11,.55));pointer-events:none}
+.m-eyebrow,.m-offer,.m-secondary,.m-foot,.m-photo{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.menu.o .m-eyebrow{opacity:1;transform:none;transition-delay:.12s}
+.menu.o .m-offer{opacity:1;transform:none}
+.menu.o .m-offer:nth-of-type(1){transition-delay:.2s}.menu.o .m-offer:nth-of-type(2){transition-delay:.27s}.menu.o .m-offer:nth-of-type(3){transition-delay:.34s}
+.menu.o .m-secondary{opacity:1;transform:none;transition-delay:.42s}
+.menu.o .m-foot{opacity:1;transform:none;transition-delay:.48s}
+.menu.o .m-photo{opacity:1;transform:none;transition-delay:.3s}
+body.menu-open{overflow:hidden}
+@media(max-width:900px){.hd-offers{display:none}.menu{overflow-y:auto}.menu-inner{grid-template-columns:1fr;display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:84px;padding-bottom:calc(24px + env(safe-area-inset-bottom));min-height:100%}.m-photo{display:none}.m-foot{margin-top:auto}.m-h{font-size:clamp(26px,6vw,38px)}}
 .dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--acc);animation:fl 6s ease-in-out infinite}
 @keyframes fl{50%{transform:translate(14px,-18px)}}
 /* hero 3D */
@@ -414,22 +450,47 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
 
 <header class="hd" id="hd">
   <a href="#inicio" aria-label="KOOL Center"><span class="mk"></span></a>
+  <nav class="hd-offers" aria-label="Ofertas">
+    <a href="#formacion"><span class="es">Formación</span><span class="ca">Formació</span></a>
+    <a href="#tarifas"><span class="es">Alquilar sala</span><span class="ca">Llogar sala</span></a>
+    <a href="#puestos"><span class="es">Puestos</span><span class="ca">Llocs</span></a>
+  </nav>
   <div class="hr">
     <div class="lg"><button data-l="es">ES</button><button data-l="ca">CA</button></div>
     <a class="btn" href="#reserva" style="height:38px"><span class="es">Reservar</span><span class="ca">Reservar</span></a>
-    <button class="burger" id="bg" aria-label="Menú"><i></i></button>
+    <button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i></button>
   </div>
 </header>
-<div class="menu" id="menu"><button class="x" id="mx"><span class="es">Cerrar</span><span class="ca">Tancar</span></button>
-  <span class="dot" style="left:30%;top:22%"></span><span class="dot" style="right:28%;top:30%;animation-delay:-2s"></span><span class="dot" style="left:36%;bottom:20%;animation-delay:-4s;width:10px;height:10px"></span>
-  <nav>
-    <a href="#espacios"><span class="es">Espacios</span><span class="ca">Espais</span></a>
-    <a href="#galeria"><span class="es">El centro</span><span class="ca">El centre</span></a>
-    <a href="#formacion"><span class="es">Formación</span><span class="ca">Formació</span></a>
-    <a href="#puestos"><span class="es">Puestos</span><span class="ca">Llocs</span></a>
-    <a href="#tarifas"><span class="es">Tarifas</span><span class="ca">Tarifes</span></a>
-    <a href="#reserva"><span class="es">Reserva</span><span class="ca">Reserva</span></a>
-  </nav>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú KOOL Center" aria-hidden="true">
+  <div class="menu-top">
+    <div class="lg"><button data-l="es">ES</button><button data-l="ca">CA</button></div>
+    <button class="menu-x" id="mx" aria-label="Cerrar menú"><span class="es">Cerrar</span><span class="ca">Tancar</span></button>
+  </div>
+  <div class="menu-inner">
+    <div class="m-menu">
+      <div class="m-eyebrow">KOOL Center · Manresa</div>
+      <ul class="m-offers">
+        <li><a class="m-offer on" href="#formacion" data-img="public/media/card-taller.webp"><span class="m-num">01</span><span class="m-tt"><span class="m-h"><span class="es">Formaciones</span><span class="ca">Formacions</span></span><span class="m-d"><span class="es">Cursos, talleres y eventos.</span><span class="ca">Cursos, tallers i esdeveniments.</span></span></span><svg class="ic"><use href="#arr"/></svg></a></li>
+        <li><a class="m-offer" href="#tarifas" data-img="public/media/card-reunion.webp"><span class="m-num">02</span><span class="m-tt"><span class="m-h"><span class="es">Alquiler de sala</span><span class="ca">Lloguer de sala</span></span><span class="m-d"><span class="es">Desde 110 €.</span><span class="ca">Des de 110 €.</span></span></span><svg class="ic"><use href="#arr"/></svg></a></li>
+        <li><a class="m-offer" href="#puestos" data-img="public/media/card-peluqueria.webp"><span class="m-num">03</span><span class="m-tt"><span class="m-h"><span class="es">Puestos de peluquería</span><span class="ca">Llocs de perruqueria</span></span><span class="m-d"><span class="es">5 puestos equipados.</span><span class="ca">5 llocs equipats.</span></span></span><svg class="ic"><use href="#arr"/></svg></a></li>
+      </ul>
+      <nav class="m-secondary" aria-label="Secciones">
+        <a href="#galeria"><span class="es">El centro</span><span class="ca">El centre</span></a>
+        <a href="#tarifas"><span class="es">Tarifas</span><span class="ca">Tarifes</span></a>
+        <a href="#faq"><span class="es">Preguntas</span><span class="ca">Preguntes</span></a>
+        <a href="#contacto"><span class="es">Contacto</span><span class="ca">Contacte</span></a>
+      </nav>
+      <div class="m-foot">
+        <a class="m-wa" href="https://wa.me/34600000000"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 19z"/><path d="M9 10c0 3 2 5 5 5"/></svg>WhatsApp</a>
+        <div class="m-info"><span>C/ Doctor Esteve 37-39, Manresa</span><span class="es">Lun–Vie 9:00–20:00 · Sáb 10:00–14:00</span><span class="ca">Dl–Dv 9:00–20:00 · Ds 10:00–14:00</span></div>
+      </div>
+    </div>
+    <div class="m-photo" aria-hidden="true">
+      <img class="m-img on" src="public/media/card-taller.webp" alt="">
+      <img class="m-img" src="public/media/card-reunion.webp" alt="">
+      <img class="m-img" src="public/media/card-peluqueria.webp" alt="">
+    </div>
+  </div>
 </div>
 
 <section class="hero" id="inicio" data-tone="dark">
@@ -775,9 +836,30 @@ const sc=()=>{
 };
 addEventListener('scroll',sc,{passive:true});sc();
 /* menú */
-const mn=$('#menu');$('#bg').onclick=()=>mn.classList.add('o');$('#mx').onclick=()=>mn.classList.remove('o');
-mn.querySelectorAll('nav a').forEach((a,i)=>{a.style.transitionDelay=(.08+i*.06)+'s';a.onclick=()=>mn.classList.remove('o')});
-addEventListener('keydown',e=>{if(e.key==='Escape')mn.classList.remove('o')});
+/* menú inmersivo accesible */
+(()=>{
+  const menu=$('#menu'),burger=$('#bg'),mclose=$('#mx');
+  if(!menu||!burger)return;
+  let last=null;
+  const focusables=()=>[...menu.querySelectorAll('a[href],button:not([disabled])')].filter(el=>el.offsetParent!==null);
+  const open=()=>{last=document.activeElement;menu.classList.add('o');menu.setAttribute('aria-hidden','false');burger.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');requestAnimationFrame(()=>{const f=focusables();if(f[0])f[0].focus();});};
+  const close=()=>{menu.classList.remove('o');menu.setAttribute('aria-hidden','true');burger.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');if(last&&last.focus)last.focus();};
+  burger.onclick=open;if(mclose)mclose.onclick=close;
+  menu.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',close));
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&menu.classList.contains('o')){close();return;}
+    if(e.key==='Tab'&&menu.classList.contains('o')){
+      const f=focusables();if(!f.length)return;
+      const first=f[0],lastf=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastf.focus();}
+      else if(!e.shiftKey&&document.activeElement===lastf){e.preventDefault();first.focus();}
+    }
+  });
+  /* foto según la oferta activa (hover/focus) */
+  const offers=$$('.m-offer'),imgs=$$('.m-img');
+  const pick=i=>{offers.forEach((o,j)=>o.classList.toggle('on',j===i));imgs.forEach((im,j)=>im.classList.toggle('on',j===i));};
+  offers.forEach((o,i)=>{o.addEventListener('mouseenter',()=>pick(i));o.addEventListener('focus',()=>pick(i));});
+})();
 /* carrusel arrossegable */
 const gal=$('#galeria'),c=$('#car');const st=()=>c.querySelector('.ph').offsetWidth+14;
 $('#cnx').onclick=()=>c.scrollBy({left:st(),behavior:'smooth'});$('#cp').onclick=()=>c.scrollBy({left:-st(),behavior:'smooth'});
