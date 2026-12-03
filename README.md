@@ -119,12 +119,15 @@ profesionales, sustitúyelas manteniendo nombres, proporciones y `alt`, o ajusta
 los `width`/`height` del HTML. El bloque del mapa es un marcador de posición con
 enlace a Google Maps.
 
-## Build y publicación
+## Publicación
 
-- `npm run build` genera `dist/`.
-- La carpeta `docs/` contiene el build estático listo para GitHub Pages
-  (Settings → Pages → Deploy from a branch → carpeta `/docs`).
-- `npm run build` + copiar `dist/` a `docs/` tras cada cambio de diseño.
+- El sitio listo para publicar es el **`index.html` de la raíz** (junto a `cal.html`).
+  Es autosuficiente: estilos y scripts inline y las imágenes en `public/media/`.
+- **GitHub Pages**: Settings → Pages → Deploy from a branch → rama `main` →
+  carpeta **`/` (root)**.
+- `npm run build` sigue disponible para la app Vite (`dist/`), pero **ya no se
+  usa `/docs`**: se eliminó la copia publicada en `/docs` para evitar duplicados
+  y desajustes entre dos copias del sitio.
 
 ## Próxima fase
 
