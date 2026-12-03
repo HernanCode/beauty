@@ -78,14 +78,17 @@ section{padding:clamp(88px,10vw,160px) 0}
 .objw{position:relative;z-index:1;width:var(--logo-w);aspect-ratio:1288/1116;opacity:0;transform:scale(.92)}
 .shdw{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);width:44%;height:10%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent 68%);filter:blur(20px);z-index:0;pointer-events:none}
 /* hero: texto inferior izquierdo (3 líneas) + CTA */
-.hero .cap{position:absolute;left:var(--hpad);bottom:clamp(52px,8vh,96px);z-index:5;max-width:min(560px,44vw);margin:0}
-.cap-lines{margin:0;font-size:clamp(28px,3.4vw,56px);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:#fff}
-.cap-lines .ln{display:block}
-.cap-lines .ln:last-child{opacity:.7}
-.cap-cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;height:46px;padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff;font-size:14px;position:relative;overflow:hidden;isolation:isolate;transition:color .3s;pointer-events:auto}
+.hero .cap{position:absolute;left:var(--hpad);bottom:clamp(52px,8vh,96px);z-index:5;max-width:min(620px,46vw);margin:0}
+.cap-title{margin:0;font-size:clamp(28px,3.4vw,56px);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:#fff;max-width:16em}
+.cap-sub{margin:14px 0 0;font-size:clamp(16px,1.5vw,20px);line-height:1.4;color:rgba(255,255,255,.82);max-width:32em}
+.cap-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cap-cta{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff;font-size:14px;position:relative;overflow:hidden;isolation:isolate;transition:color .3s;pointer-events:auto}
 .cap-cta::before{content:"";position:absolute;inset:0;z-index:0;background:rgba(255,255,255,.94);transform:translateX(-101%);transition:transform .45s var(--ease)}
 .cap-cta:hover::before{transform:translateX(0)}
 .cap-cta:hover{color:#2a1712}
+.cap-cta.primary{background:var(--acc);box-shadow:none}
+.cap-cta.primary::before{background:var(--acc-d)}
+.cap-cta.primary:hover{color:#fff}
 .cap-cta>*{position:relative;z-index:1}
 .cap-cta .ic{width:15px;height:15px;transition:transform .4s var(--ease)}
 .cap-cta:hover .ic{transform:translateX(3px)}
@@ -337,6 +340,48 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
 .xr{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
 .xr b{font-weight:500;white-space:nowrap;color:var(--ink)}
 @media(max-width:900px){.pc{grid-template-columns:1fr}}
+/* confianza Google */
+.cap-trust{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:rgba(255,255,255,.82);letter-spacing:.01em}
+.cap-trust .stars{color:#f4c76a;letter-spacing:1px}
+.cap-trust b{font-weight:600;color:#fff}
+/* qué incluye */
+.incluye{margin-top:clamp(44px,6vw,80px);padding-top:28px;border-top:1px solid var(--line)}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px;margin-top:22px}
+.inc{display:flex;gap:12px;align-items:flex-start}
+.inc-ic{width:40px;height:40px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--card-line);display:grid;place-items:center;color:var(--acc);flex:none}
+.inc-ic .ic{width:22px;height:22px}
+.inc b{display:block;font-weight:500;font-size:15px;color:var(--ink)}
+.inc small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+/* reseñas + Google */
+.g-badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--card-line);font-size:14px;color:var(--ink)}
+.g-badge .g-stars{color:#e0a92e;letter-spacing:1px;font-size:13px}
+.g-badge b{font-size:16px}
+.g-badge span{color:var(--soft)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
+.tcard{margin:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--card-line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.tcard p{margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.5;color:var(--ink)}
+.tcard footer{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--soft)}
+.tcard footer b{color:var(--ink);font-weight:600;font-size:14px}
+/* faq */
+.fq{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,110px)}
+.fq details{border-bottom:1px solid var(--line)}
+.fq details:first-child{border-top:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:clamp(18px,1.6vw,22px);color:var(--ink)}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;flex:none;position:relative;transition:background .35s,color .35s}
+.fq summary i::before,.fq summary i::after{content:"";position:absolute;width:12px;height:1px;background:currentColor;transition:transform .35s}
+.fq summary i::after{transform:rotate(90deg)}
+.fq details[open] summary i{background:var(--acc);color:#fff}
+.fq details[open] summary i::after{transform:none}
+.fq details p{margin:0;padding:0 50px 22px 0;color:var(--soft);font-size:16px;line-height:1.55}
+/* sticky móvil */
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:rgba(20,13,11,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.mcta-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:99px;font-size:15px;font-weight:500;color:#fff}
+.mcta-btn.primary{background:var(--acc)}
+.mcta-btn.wa{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.mcta-btn .ic{width:16px;height:16px}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}.inc-grid{grid-template-columns:1fr 1fr}.fq{grid-template-columns:1fr}.mcta{display:flex}body{padding-bottom:76px}}
+@media(max-width:600px){.inc-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -395,11 +440,14 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
     <div class="objw" id="objw"><div class="obj" id="obj" role="img" aria-label="KOOL Center"></div></div>
   </div>
   <div class="cap">
-    <p class="cap-lines">
-      <span class="es"><span class="ln">Tu talento.</span><span class="ln">Un espacio único.</span><span class="ln">Proyectos que brillan.</span></span>
-      <span class="ca"><span class="ln">El teu talent.</span><span class="ln">Un espai únic.</span><span class="ln">Projectes que brillen.</span></span>
-    </p>
-    <a class="cap-cta" href="#espacios"><span class="es">Ver espacios</span><span class="ca">Veure espais</span><svg class="ic"><use href="#arr"/></svg></a>
+    <h1 class="cap-title"><span class="es">Tu espacio profesional de belleza en Manresa</span><span class="ca">El teu espai professional de bellesa a Manresa</span></h1>
+    <p class="cap-sub"><span class="es">Forma, enseña o trabaja con tus clientes en un centro equipado.</span><span class="ca">Forma, ensenya o treballa amb els teus clients en un centre equipat.</span></p>
+    <div class="cap-ctas">
+      <a class="cap-cta primary" href="#formacion"><span class="es">Ver formaciones</span><span class="ca">Veure formacions</span><svg class="ic"><use href="#arr"/></svg></a>
+      <a class="cap-cta" href="#tarifas"><span class="es">Alquilar sala</span><span class="ca">Llogar sala</span><svg class="ic"><use href="#arr"/></svg></a>
+      <a class="cap-cta" href="#puestos"><span class="es">Reservar un puesto</span><span class="ca">Reservar un lloc</span><svg class="ic"><use href="#arr"/></svg></a>
+    </div>
+    <a class="cap-trust" href="https://share.google/RNgjjqHq1PvmFhzaK" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> <b>5,0</b> · <span class="es">Reseñas en Google</span><span class="ca">Ressenyes a Google</span></a>
   </div>
   <div class="hero-cardw">
     <a class="hero-card" href="#espacios" aria-label="El centre — veure espais">
@@ -439,6 +487,10 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
       <p class="lead rv"><span class="es">Cada actividad tiene sus necesidades. Aquí encontrarás el entorno y los recursos para hacerla realidad.</span><span class="ca">Cada activitat té les seves necessitats. Aquí hi trobaràs l'entorn i els recursos per fer-la realitat.</span></p>
     </div>
     <div class="bento" id="bento"></div>
+    <div class="incluye">
+      <div class="k rv"><span class="es">Qué incluye</span><span class="ca">Què inclou</span></div>
+      <div class="inc-grid" id="inc"></div>
+    </div>
   </div>
 </section>
 
@@ -481,6 +533,23 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
   </div>
 </section>
 
+<section id="resenas" data-tone="bone" style="padding-top:0">
+  <div class="wrap">
+    <div class="th">
+      <div><div class="k rv"><span class="es">Reseñas</span><span class="ca">Ressenyes</span></div>
+        <h2 class="l rv es"><span class="ln"><span>Lo que dicen</span></span><span class="ln"><span><em>de nosotros.</em></span></span></h2>
+        <h2 class="l rv ca"><span class="ln"><span>El que diuen</span></span><span class="ln"><span><em>de nosaltres.</em></span></span></h2></div>
+      <a class="g-badge rv" href="https://share.google/RNgjjqHq1PvmFhzaK" target="_blank" rel="noopener"><span class="g-stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>Google</span></a>
+    </div>
+    <div class="tgrid">
+      <blockquote class="tcard rv"><p>“Espacio ideal para formaciones, bonito y amplio. Hicimos dos formaciones en dos días distintos y salí encantada: se me hicieron cortas las horas. Ambiente cercano y profesional; Paco, el formador, y Mª Carmen, de 10. Todo el equipo de Kool, atentos y muy amables. ¡Repetiré seguro!”</p><footer><b>Alba</b><span>★★★★★ · Google</span></footer></blockquote>
+      <blockquote class="tcard rv"><p>“Mucho más que un espacio bonito y elegante: un lugar pensado para nuestro sector, funcional, necesario y lleno de posibilidades. ¡Qué bonito que existan proyectos así que nos unen y nos ayudan a seguir creciendo!”</p><footer><b>Pin Up Peluquería</b><span>★★★★★ · Google</span></footer></blockquote>
+      <blockquote class="tcard rv"><p>“Un espacio creado con muchísimo gusto y cuidando cada detalle. Hicimos una formación de dos días y todo fue perfecto: el espacio, la comodidad y, sobre todo, la amabilidad de los propietarios y de Paco de Arteros Peluquería. ¡Un lugar ideal para formaciones y una experiencia para repetir!”</p><footer><b>Edelweiss Puigdellívol</b><span>★★★★★ · Google</span></footer></blockquote>
+      <blockquote class="tcard rv"><p>“Un espacio espectacular, totalmente equipado y adaptado para formaciones de belleza, fotografía, peluquería y estética. Detrás hay propietarios cualificados, profesionales y con las ideas muy claras. ¡Lo recomiendo al 100 %!”</p><footer><b>Maricarmen Gg</b><span>★★★★★ · Google</span></footer></blockquote>
+    </div>
+  </div>
+</section>
+
 <section id="tarifas" style="padding-top:0" data-tone="bone">
   <div class="wrap">
     <div class="th">
@@ -491,6 +560,16 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
     </div>
     <div class="pc" id="pc"></div>
     <div class="note rv"><span class="es">Paga y señal del 50 % para confirmar</span><span class="ca">Paga i senyal del 50 % per confirmar</span><span class="es">Facturación disponible</span><span class="ca">Facturació disponible</span><span class="es">Precios sin IVA</span><span class="ca">Preus sense IVA</span></div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0" data-tone="bone">
+  <div class="wrap fq">
+    <div><div class="k rv">FAQ</div>
+      <h2 class="l rv es"><span class="ln"><span>Preguntas</span></span><span class="ln"><span><em>frecuentes.</em></span></span></h2>
+      <h2 class="l rv ca"><span class="ln"><span>Preguntes</span></span><span class="ln"><span><em>freqüents.</em></span></span></h2>
+    </div>
+    <div class="rv" id="fq"></div>
   </div>
 </section>
 
@@ -517,6 +596,11 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
     <div class="legal"><span>© 2026 KOOL Center · Manresa</span><span><a href="#"><span class="es">Aviso legal</span><span class="ca">Avís legal</span></a><a href="#"><span class="es">Privacidad</span><span class="ca">Privacitat</span></a><a href="#">Cookies</a></span></div>
   </div>
 </footer>
+
+<nav class="mcta" aria-label="Acciones rápidas">
+  <a class="mcta-btn primary" href="#reserva"><span class="es">Reservar</span><span class="ca">Reservar</span><svg class="ic"><use href="#arr"/></svg></a>
+  <a class="mcta-btn wa" href="https://wa.me/34600000000">WhatsApp</a>
+</nav>
 
 <script>
 {
@@ -603,6 +687,17 @@ const bento=[['public/media/card-taller.webp','#formacion','Formación beauty','
  ['public/media/card-peluqueria.webp','#puestos','Puestos de peluquería','Llocs de perruqueria','Trabaja con tus clientes.','Treballa amb els teus clients.','5 puestos','5 llocs'],
  ['public/media/card-evento.webp','#reserva','Talleres y eventos','Tallers i esdeveniments','Velas, perfumes, costura, resina y mucho más.','Espelmes, perfums, costura, resina i molt més.','A consultar','A consultar']];
 const bentoEl=$('#bento');if(bentoEl)bentoEl.innerHTML=bento.map(b=>`<a class="bc rv" href="${b[1]}"><img src="${b[0]}" alt="" loading="lazy"><span class="t">${T(b[6],b[7])}</span><span class="go">${I('arr')}</span><h3>${T(b[2],b[3])}</h3><p>${T(b[4],b[5])}</p></a>`).join('');
+/* qué incluye */
+const incEl=$('#inc');if(incEl)incEl.innerHTML=mods.map(m=>`<div class="inc rv"><span class="inc-ic">${I(m[0])}</span><span><b>${T(m[1],m[2])}</b><small>${T(m[3],m[4])}</small></span></div>`).join('');
+/* faq (contenido de la revista) */
+const fq=[['¿Cómo confirmo la reserva?','Com confirmo la reserva?','Con una paga y señal del 50 % del importe.','Amb una paga i senyal del 50 % de l\'import.'],
+ ['¿Los precios incluyen IVA?','Els preus inclouen IVA?','No. Todos los precios son sin IVA.','No. Tots els preus són sense IVA.'],
+ ['¿Hacéis factura?','Feu factura?','Sí, la facturación está disponible.','Sí, podem facturar.'],
+ ['¿Y si necesito más horas?','I si necessito més hores?','Se pueden añadir: 20 €/h en reuniones y 40 €/h en peluquería.','Se\'n poden afegir: 20 €/h en reunions i 40 €/h en perruqueria.'],
+ ['¿Ofrecéis coffee break o catering?','Oferiu coffee break o càtering?','Sí: coffee corner básico (5 €), completo (8 €) o catering con menú adaptable (12 €), por persona.','Sí: coffee corner bàsic (5 €), complet (8 €) o càtering amb menú adaptable (12 €), per persona.'],
+ ['¿Tengo que traer a mis alumnos?','He de portar els meus alumnes?','Sí. Tú traes a tus alumnos; nosotros ponemos el espacio.','Sí. Tu hi portes els alumnes; nosaltres hi posem l\'espai.']];
+const fqEl=$('#fq');if(fqEl)fqEl.innerHTML=fq.map((f,i)=>`<details${i?'':' open'}><summary>${T(f[0],f[1])}<i></i></summary><p>${T(f[2],f[3])}</p></details>`).join('');
+$$('#fq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#fq details').forEach(o=>{if(o!==d)o.open=false;});}));
 const car=[['sala','Sala de formación','Sala de formació','Mesas, sillas y pantalla','Taules, cadires i pantalla'],['pelu','Peluquería','Perruqueria','Lavacabezas y tocadores','Rentacaps i tocadors'],['coffee','Coffee corner','Coffee corner','Café, té y pausas','Cafè, te i pauses'],
  ['lounge-w','Lounge','Lounge','Para esperar y conversar','Per esperar i conversar'],['arch','Tocadores','Tocadors','Luz profesional','Llum professional'],['recep','Recepción','Recepció','La bienvenida','La benvinguda'],['diffuser','Detalles','Detalls','Cuidado al detalle','Cuidat al detall']];
 $('#car').innerHTML=car.map(c=>`<div class="ph"><img src="${A[c[0]]}" alt="" loading="lazy" draggable="false"><span>${T(c[1],c[2])}</span><small>${T(c[3],c[4])}</small></div>`).join('');
