@@ -426,11 +426,11 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
 @media(max-width:900px){.tgrid{grid-template-columns:1fr}.inc-grid{grid-template-columns:1fr 1fr}.fq{grid-template-columns:1fr}.mcta{display:flex}body{padding-bottom:76px}}
 @media(max-width:600px){.inc-grid{grid-template-columns:1fr}}
 /* hero fotográfico */
-.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;animation:heroZoom 28s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.2s var(--ease)}
 .hero-bg img.on{opacity:1}
 @keyframes heroZoom{from{transform:scale(1.03)}to{transform:scale(1.1)}}
-.hero-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,18,14,.86) 0%,rgba(30,18,14,.6) 34%,rgba(30,18,14,.2) 64%,rgba(30,18,14,0) 100%),linear-gradient(0deg,rgba(30,18,14,.72) 0%,rgba(30,18,14,0) 45%)}
+.hero-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(30,18,14,.55) 0%,rgba(30,18,14,0) 20%),linear-gradient(90deg,rgba(30,18,14,.86) 0%,rgba(30,18,14,.6) 34%,rgba(30,18,14,.2) 64%,rgba(30,18,14,0) 100%),linear-gradient(0deg,rgba(30,18,14,.72) 0%,rgba(30,18,14,0) 45%)}
 .hero-tl{position:absolute;left:var(--hpad);bottom:clamp(48px,8vh,96px);z-index:3;max-width:min(720px,60vw)}
 .hero-title{margin:0;font-size:clamp(34px,5vw,84px);font-weight:300;line-height:1.02;letter-spacing:-.03em;color:#fff;max-width:15em;text-wrap:balance}
 .hero-title em{font-style:normal;color:#e8b6a1}
@@ -524,7 +524,7 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
 </div>
 
 <section class="hero" id="inicio" data-tone="dark">
-  <div class="hero-bg" aria-hidden="true"><img class="hero-img on" src="public/media/hero-space.webp" alt=""><img class="hero-img" src="public/media/beauty-wide.webp" alt=""><img class="hero-img" src="public/media/inst-peluqueria.webp" alt=""></div>
+  <div class="hero-bg" aria-hidden="true"><img class="hero-img on" src="public/media/hero-space.webp" alt=""></div>
   <div class="hero-grad" aria-hidden="true"></div>
   <div class="hero-tl">
     <h1 class="hero-title"><span class="es">Tu talento.<br>Un espacio único.<br><em>Proyectos que brillan.</em></span><span class="ca">El teu talent.<br>Un espai únic.<br><em>Projectes que brillen.</em></span></h1>
@@ -706,13 +706,7 @@ const bgw=$('#bgw'), hero=$('#inicio');
 if(bgw)bgw.textContent=BGWORD;
 requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('go')));
 setTimeout(()=>hero.classList.add('go'),200);
-/* fondo del hero: crossfade de imágenes */
-(()=>{
-  const imgs=$$('.hero-bg .hero-img');
-  if(imgs.length<2||RM)return;
-  let i=0;
-  setInterval(()=>{i=(i+1)%imgs.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));},6500);
-})();
+/* fondo del hero: imagen fija (sin rotación) */
 
 /* parallax + idle (solo si no hay prefers-reduced-motion);
    rAF se pausa automáticamente cuando la pestaña no es visible */
