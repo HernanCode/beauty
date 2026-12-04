@@ -426,7 +426,7 @@ html[data-tone=rose]{--bg:#e7c7bb;--ink:#2a1d19;--soft:rgba(42,29,25,.68);--line
 @media(max-width:900px){.tgrid{grid-template-columns:1fr}.inc-grid{grid-template-columns:1fr 1fr}.fq{grid-template-columns:1fr}.mcta{display:flex}body{padding-bottom:76px}}
 @media(max-width:600px){.inc-grid{grid-template-columns:1fr}}
 /* hero fotográfico */
-.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;animation:heroZoom 28s ease-in-out infinite alternate}
 .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.2s var(--ease)}
 .hero-bg img.on{opacity:1}
 @keyframes heroZoom{from{transform:scale(1.03)}to{transform:scale(1.1)}}
