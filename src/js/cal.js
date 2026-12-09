@@ -1,5 +1,4 @@
-import '../styles.css';
-import '../cal.css';
+
 
 // [REEMPLAZAR] Los slugs deben coincidir con los tipos de evento reales de Cal.com.
 const SERVICES = [
