@@ -17,44 +17,19 @@
     <span class="cal-topbar__tag">Cal.com</span>
   </header>
 
-  <main class="cal-booking" data-booking data-cal-base="samuel-hernan-dvb4jx">
-    <section class="cal-booking__intro" aria-labelledby="cal-title">
-      <p class="t-label cal-label">Reserva de espacio</p>
-      <h1 class="cal-booking__title" id="cal-title">Reserva el espacio</h1>
-      <p class="cal-booking__lead">Elige el tipo de alquiler y la fecha que mejor te vengan.</p>
-      <div class="cal-services" data-services></div>
-    </section>
-
-    <section class="cal-booking__calendar" id="calendario" aria-label="Calendario de reservas">
-      <div class="cal-placeholder" data-placeholder>
-        <p>Elige un tipo de alquiler para ver los huecos disponibles</p>
-      </div>
-      <div class="cal-embed-host" data-embed-host hidden></div>
-    </section>
+  <main class="cal-booking" data-booking data-cal-base="samuel-hernan-dvb4jx"
+        style="display:block;max-width:960px;margin:0 auto;padding:24px 16px;">
+    <div class="cal-inline" id="cal-inline" style="width:100%;min-height:600px;"></div>
   </main>
 
   <script>
   (function () {
-    var SERVICES = [
-      { slug: 'reunion-comercial', name: 'Reunión comercial', duration: 'Desde 110 € · media jornada', description: 'Sala privada con pantalla, audio, wifi y limpieza.' },
-      { slug: 'formacion-peluqueria', name: 'Formación de peluquería', duration: 'Desde 300 € · media jornada', description: 'Sala equipada con 5 puestos, 2 lavacabezas y espejos.' },
-      { slug: 'taller-creativo', name: 'Taller creativo', duration: 'Desde 110 € · media jornada', description: 'Espacio adaptable a cualquier disciplina o taller.' },
-      { slug: 'formacion-empresa', name: 'Formación de empresa', duration: 'Desde 110 € · media jornada', description: 'Presentaciones, formación de equipos y coffee corner.' }
-    ];
+    var baseLink = document.querySelector('[data-booking]').dataset.calBase;
 
-    var booking = document.querySelector('[data-booking]');
-    var servicesEl = document.querySelector('[data-services]');
-    var placeholder = document.querySelector('[data-placeholder]');
-    var embedHost = document.querySelector('[data-embed-host]');
-    var baseLink = booking.dataset.calBase;
-
-    // Aviso visible si algo falla (útil desde el móvil)
     window.addEventListener('error', function (e) {
-      placeholder.hidden = false;
-      placeholder.innerHTML = '<p>Error: ' + e.message + '</p>';
+      document.getElementById('cal-inline').innerHTML = '<p>Error: ' + e.message + '</p>';
     });
 
-    // Loader oficial de Cal.com
     (function (C, A, L) {
       var p = function (a, ar) { a.q.push(ar); };
       var d = C.document;
@@ -84,36 +59,32 @@
       hideEventTypeDetails: true,
       layout: 'month_view',
       theme: 'light',
-      cssVarsPerTheme: { light: { 'cal-brand': '#D79685', 'cal-brand-emphasis': '#C07E6C', 'cal-text': '#111111', 'cal-bg': '#FFFFFF', radius: '0px' } }
+      cssVarsPerTheme: {
+        light: {
+          'cal-brand': '#D79685',
+          'cal-brand-emphasis': '#C07E6C',
+          'cal-brand-text': '#111111',
+          'cal-text': '#111111',
+          'cal-text-emphasis': '#111111',
+          'cal-text-subtle': '#5B5552',
+          'cal-bg': '#FFFFFF',
+          'cal-bg-emphasis': '#F4E9E3',
+          'cal-bg-subtle': '#F4E9E3',
+          'cal-bg-muted': '#EFD8CF',
+          'cal-border': 'rgba(17, 17, 17, 0.14)',
+          'cal-border-booker': 'transparent',
+          'cal-border-booker-width': '0px',
+          radius: '0px'
+        }
+      }
     };
 
-    function mountCalendar(service) {
-      var ns = 'kool-' + service.slug;
-      var id = 'cal-inline-' + service.slug;
-      embedHost.innerHTML = '<div id="' + id + '" class="cal-inline"></div>';
-      placeholder.hidden = true;
-      embedHost.hidden = false;
-
-      Cal('init', ns, { origin: 'https://app.cal.com' });
-      Cal.ns[ns]('ui', uiOptions);
-      Cal.ns[ns]('inline', { elementOrSelector: '#' + id, calLink: baseLink, layout: 'month_view' });
-
-      embedHost.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    SERVICES.forEach(function (s) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cal-service';
-      b.innerHTML = '<span class="cal-service__name">' + s.name + '</span>' +
-        '<span class="cal-service__meta">' + s.duration + '</span>' +
-        '<span class="cal-service__desc">' + s.description + '</span>';
-      b.addEventListener('click', function () {
-        servicesEl.querySelectorAll('.cal-service').forEach(function (x) { x.classList.remove('is-active'); });
-        b.classList.add('is-active');
-        mountCalendar(s);
-      });
-      servicesEl.appendChild(b);
+    Cal('init', 'kool', { origin: 'https://app.cal.com' });
+    Cal.ns.kool('ui', uiOptions);
+    Cal.ns.kool('inline', {
+      elementOrSelector: '#cal-inline',
+      calLink: baseLink,
+      layout: 'month_view'
     });
   })();
   </script>
