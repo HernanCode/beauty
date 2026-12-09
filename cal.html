@@ -1,43 +1,121 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#111111" />
-    <title>Reserva · KOOL Center</title>
-    <meta name="robots" content="noindex" />
-    <link rel="icon" href="./public/favicon.png" type="image/png" />
-    <link rel="preload" href="./public/fonts/aeonik-light.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="./public/fonts/aeonik-regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./src/cal.css" />
-        <link rel="stylesheet" href="./src/styles.css" />
-  </head>
-  <body class="cal-page">
-    <header class="cal-topbar">
-      <a class="cal-topbar__back" href="./">← Volver a la web</a>
-      <span class="cal-topbar__logo">KOOL Center</span>
-      <span class="cal-topbar__tag">Cal.com</span>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <title>Reserva · KOOL Center</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="./public/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <link rel="stylesheet" href="./src/cal.css" />
+</head>
+<body class="cal-page">
+  <header class="cal-topbar">
+    <a class="cal-topbar__back" href="./">← Volver a la web</a>
+    <span class="cal-topbar__logo">KOOL Center</span>
+    <span class="cal-topbar__tag">Cal.com</span>
+  </header>
 
-    <main class="cal-booking" data-booking data-cal-base="samuel-hernan-dvb4jx">
-      <section class="cal-booking__intro" aria-labelledby="cal-title">
-        <p class="t-label cal-label">Reserva de espacio</p>
-        <h1 class="cal-booking__title" id="cal-title">Reserva el espacio</h1>
-        <p class="cal-booking__lead">Elige el tipo de alquiler y la fecha que mejor te vengan.</p>
-        <div class="cal-services" data-services></div>
-      </section>
+  <main class="cal-booking" data-booking data-cal-base="samuel-hernan-dvb4jx">
+    <section class="cal-booking__intro" aria-labelledby="cal-title">
+      <p class="t-label cal-label">Reserva de espacio</p>
+      <h1 class="cal-booking__title" id="cal-title">Reserva el espacio</h1>
+      <p class="cal-booking__lead">Elige el tipo de alquiler y la fecha que mejor te vengan.</p>
+      <div class="cal-services" data-services></div>
+    </section>
 
-      <section class="cal-booking__calendar" id="calendario" aria-label="Calendario de reservas">
-        <p class="t-label cal-preview-note">
-          Vista previa de la integración · La cuenta de Cal.com se configurará con KOOL Center
-        </p>
-        <div class="cal-placeholder" data-placeholder>
-          <p>Elige un tipo de alquiler para ver los huecos disponibles</p>
-        </div>
-        <div class="cal-embed-host" data-embed-host hidden></div>
-      </section>
-    </main>
+    <section class="cal-booking__calendar" id="calendario" aria-label="Calendario de reservas">
+      <div class="cal-placeholder" data-placeholder>
+        <p>Elige un tipo de alquiler para ver los huecos disponibles</p>
+      </div>
+      <div class="cal-embed-host" data-embed-host hidden></div>
+    </section>
+  </main>
 
-    <script type="module" src="./src/js/cal.js"></script>
-  </body>
+  <script>
+  (function () {
+    var SERVICES = [
+      { slug: 'reunion-comercial', name: 'Reunión comercial', duration: 'Desde 110 € · media jornada', description: 'Sala privada con pantalla, audio, wifi y limpieza.' },
+      { slug: 'formacion-peluqueria', name: 'Formación de peluquería', duration: 'Desde 300 € · media jornada', description: 'Sala equipada con 5 puestos, 2 lavacabezas y espejos.' },
+      { slug: 'taller-creativo', name: 'Taller creativo', duration: 'Desde 110 € · media jornada', description: 'Espacio adaptable a cualquier disciplina o taller.' },
+      { slug: 'formacion-empresa', name: 'Formación de empresa', duration: 'Desde 110 € · media jornada', description: 'Presentaciones, formación de equipos y coffee corner.' }
+    ];
+
+    var booking = document.querySelector('[data-booking]');
+    var servicesEl = document.querySelector('[data-services]');
+    var placeholder = document.querySelector('[data-placeholder]');
+    var embedHost = document.querySelector('[data-embed-host]');
+    var baseLink = booking.dataset.calBase;
+
+    // Aviso visible si algo falla (útil desde el móvil)
+    window.addEventListener('error', function (e) {
+      placeholder.hidden = false;
+      placeholder.innerHTML = '<p>Error: ' + e.message + '</p>';
+    });
+
+    // Loader oficial de Cal.com
+    (function (C, A, L) {
+      var p = function (a, ar) { a.q.push(ar); };
+      var d = C.document;
+      C.Cal = C.Cal || function () {
+        var cal = C.Cal, ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {}; cal.q = cal.q || [];
+          d.head.appendChild(d.createElement('script')).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          var api = function () { p(api, arguments); };
+          var namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ['initNamespace', namespace]);
+          } else { p(cal, ar); }
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+    var uiOptions = {
+      hideEventTypeDetails: true,
+      layout: 'month_view',
+      theme: 'light',
+      cssVarsPerTheme: { light: { 'cal-brand': '#D79685', 'cal-brand-emphasis': '#C07E6C', 'cal-text': '#111111', 'cal-bg': '#FFFFFF', radius: '0px' } }
+    };
+
+    function mountCalendar(service) {
+      var ns = 'kool-' + service.slug;
+      var id = 'cal-inline-' + service.slug;
+      embedHost.innerHTML = '<div id="' + id + '" class="cal-inline"></div>';
+      placeholder.hidden = true;
+      embedHost.hidden = false;
+
+      Cal('init', ns, { origin: 'https://app.cal.com' });
+      Cal.ns[ns]('ui', uiOptions);
+      Cal.ns[ns]('inline', { elementOrSelector: '#' + id, calLink: baseLink, layout: 'month_view' });
+
+      embedHost.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    SERVICES.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cal-service';
+      b.innerHTML = '<span class="cal-service__name">' + s.name + '</span>' +
+        '<span class="cal-service__meta">' + s.duration + '</span>' +
+        '<span class="cal-service__desc">' + s.description + '</span>';
+      b.addEventListener('click', function () {
+        servicesEl.querySelectorAll('.cal-service').forEach(function (x) { x.classList.remove('is-active'); });
+        b.classList.add('is-active');
+        mountCalendar(s);
+      });
+      servicesEl.appendChild(b);
+    });
+  })();
+  </script>
+</body>
 </html>
