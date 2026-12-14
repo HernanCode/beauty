@@ -1,92 +1,339 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#111111" />
-  <title>Reserva · KOOL Center</title>
-  <meta name="robots" content="noindex" />
-  <link rel="icon" href="./public/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="./src/styles.css" />
-  <link rel="stylesheet" href="./src/cal.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3e9e4">
+<title>Reserva · KOOL Center</title>
+<meta name="description" content="Reserva una sala en KOOL Center, Manresa. Elige día y hora.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="./public/favicon.png" type="image/png">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3e9e4;
+  --ink:#2a1d19;
+  --soft:#8a766d;
+  --line:rgba(74,45,36,.10);
+  --acc:#c4694f;
+  --acc-d:#a44f3b;
+  --card:#fbf6f3;
+  --card-line:rgba(74,45,36,.09);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:max(3vw,20px);
+  --font:'Manrope',Aeonik,'Helvetica Neue',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 16px/1.55 var(--font);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Header ---------- */
+.hd{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:60;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 var(--pad);
+  color:var(--ink);
+  transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s var(--ease);
+}
+.hd.s{
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line);
+}
+.mk{
+  display:block;
+  width:32px;
+  height:36px;
+  background:currentColor;
+  -webkit-mask:url("./public/media/logos/mark.png") center/contain no-repeat;
+  mask:url("./public/media/logos/mark.png") center/contain no-repeat;
+}
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:38px;
+  padding:0 16px;
+  border-radius:99px;
+  font-size:13px;
+  box-shadow:inset 0 0 0 1px var(--line);
+  transition:background .3s var(--ease),color .3s var(--ease);
+}
+.back:hover{background:var(--ink);color:var(--bg)}
+.back svg{
+  width:14px;height:14px;flex:none;
+  fill:none;stroke:currentColor;stroke-width:1;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* ---------- Contenido ---------- */
+main{
+  flex:1;
+  width:min(1000px,calc(100% - 2 * var(--pad)));
+  margin:0 auto;
+  padding:calc(72px + clamp(36px,7vh,84px)) 0 clamp(36px,6vh,64px);
+}
+.prices{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:baseline;
+  gap:4px 26px;
+  margin:0 0 clamp(20px,2.8vw,30px);
+  padding:0 4px;
+  text-align:center;
+  font-size:14px;
+  line-height:1.5;
+  color:#5f4e46;
+}
+.prices span{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.prices b{font-weight:500;color:var(--ink)}
+.prices span+span::before{
+  content:"";
+  width:4px;height:4px;
+  margin-right:22px;
+  border-radius:50%;
+  background:var(--acc);
+  opacity:.55;
+  align-self:center;
+  transform:translateY(-1px);
+}
+.cal-stage{position:relative}
+.cal-inline{position:relative;width:100%;min-height:520px}
+.cal-inline.is-ready{min-height:0}
+.cal-inline iframe{
+  display:block;
+  width:100%!important;
+  border:0!important;
+  background:transparent;
+}
+.cal-loader{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-content:center;
+  justify-items:center;
+  gap:14px;
+  padding:24px;
+  text-align:center;
+  color:var(--soft);
+  font-size:14px;
+  background:transparent;
+}
+.cal-loader p{margin:0;max-width:26em;line-height:1.5}
+.cal-loader a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.cal-loader .spin{
+  width:28px;height:28px;
+  border-radius:50%;
+  border:2px solid var(--line);
+  border-top-color:var(--acc);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Pie ---------- */
+.foot{
+  width:min(1000px,calc(100% - 2 * var(--pad)));
+  margin:0 auto;
+  padding:16px 0 28px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  font-size:12.5px;
+  line-height:1.6;
+  color:var(--soft);
+}
+.foot a{
+  color:var(--acc);
+  white-space:nowrap;
+  transition:color .3s;
+}
+.foot a:hover{color:var(--acc-d)}
+
+@media (max-width:600px){
+  .hd{height:64px}
+  .back{padding:0 13px;font-size:12px}
+  main{padding-top:calc(64px + 32px)}
+  .prices{
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    font-size:12.5px;
+    margin-bottom:16px;
+  }
+  .prices span+span::before{display:none}
+  .cal-inline{min-height:520px}
+  .foot{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hd,.back,.foot a{transition:none}
+}
+</style>
 </head>
-<body class="cal-page">
-  <header class="cal-topbar">
-    <a class="cal-topbar__back" href="./">← Volver a la web</a>
-    <span class="cal-topbar__logo">KOOL Center</span>
-    <span class="cal-topbar__tag">Cal.com</span>
-  </header>
+<body>
 
-  <main class="cal-booking" data-booking data-cal-base="samuel-hernan-dvb4jx"
-        style="display:block;max-width:960px;margin:0 auto;padding:24px 16px;">
-    <div class="cal-inline" id="cal-inline" style="width:100%;min-height:600px;"></div>
-  </main>
+<header class="hd" id="hd">
+  <a class="mk" href="./" aria-label="KOOL Center, volver al inicio"></a>
+  <a class="back" href="./">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+    Volver a la web
+  </a>
+</header>
 
-  <script>
-  (function () {
-    var baseLink = document.querySelector('[data-booking]').dataset.calBase;
+<main>
+  <h1 class="sr-only">Reserva tu espacio en KOOL Center</h1>
 
-    window.addEventListener('error', function (e) {
-      document.getElementById('cal-inline').innerHTML = '<p>Error: ' + e.message + '</p>';
-    });
+  <p class="prices">
+    <span>Sala privada desde <b>110 €</b></span>
+    <span>Sala equipada desde <b>300 €</b></span>
+    <span>Se confirma con una señal del <b>50 %</b></span>
+  </p>
 
-    (function (C, A, L) {
-      var p = function (a, ar) { a.q.push(ar); };
-      var d = C.document;
-      C.Cal = C.Cal || function () {
-        var cal = C.Cal, ar = arguments;
-        if (!cal.loaded) {
-          cal.ns = {}; cal.q = cal.q || [];
-          d.head.appendChild(d.createElement('script')).src = A;
-          cal.loaded = true;
-        }
-        if (ar[0] === L) {
-          var api = function () { p(api, arguments); };
-          var namespace = ar[1];
-          api.q = api.q || [];
-          if (typeof namespace === 'string') {
-            cal.ns[namespace] = cal.ns[namespace] || api;
-            p(cal.ns[namespace], ar);
-            p(cal, ['initNamespace', namespace]);
-          } else { p(cal, ar); }
-          return;
-        }
-        p(cal, ar);
-      };
-    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+  <div class="cal-stage">
+    <div class="cal-inline" id="cal-inline">
+      <div class="cal-loader" role="status">
+        <span class="spin" aria-hidden="true"></span>
+        <p>Cargando calendario…</p>
+      </div>
+    </div>
+  </div>
+</main>
 
-    var uiOptions = {
-      hideEventTypeDetails: true,
-      layout: 'month_view',
-      theme: 'light',
-      cssVarsPerTheme: {
-        light: {
-          'cal-brand': '#D79685',
-          'cal-brand-emphasis': '#C07E6C',
-          'cal-brand-text': '#111111',
-          'cal-text': '#111111',
-          'cal-text-emphasis': '#111111',
-          'cal-text-subtle': '#5B5552',
-          'cal-bg': '#FFFFFF',
-          'cal-bg-emphasis': '#F4E9E3',
-          'cal-bg-subtle': '#F4E9E3',
-          'cal-bg-muted': '#EFD8CF',
-          'cal-border': 'rgba(17, 17, 17, 0.14)',
-          'cal-border-booker': 'transparent',
-          'cal-border-booker-width': '0px',
-          radius: '0px'
-        }
+<footer class="foot">
+  C/ Doctor Esteve 37-39, 08240 Manresa · Lun–Vie 9:00–20:00 · Sáb 10:00–14:00 ·
+  <a href="https://maps.google.com/?q=C%2F%20Doctor%20Esteve%2037-39%2C%20Manresa" target="_blank" rel="noopener">Cómo llegar ↗</a>
+</footer>
+
+<script>
+(function () {
+  /* Header con fondo al hacer scroll */
+  var hd = document.getElementById('hd');
+  var onScroll = function () { hd.classList.toggle('s', window.scrollY > 12); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ------------------------------------------------------------------
+     Cal.com · Configuración
+     ------------------------------------------------------------------
+     Para reservar un evento concreto en lugar del perfil completo:
+       1. Pon el usuario de Cal.com en CAL_USER.
+       2. Pon el slug del evento en CAL_EVENT (por ejemplo 'reunion-comercial').
+     Con CAL_EVENT vacío se muestra el listado del perfil para elegir qué reservar.
+     ------------------------------------------------------------------ */
+  var CAL_USER = 'samuel-hernan-dvb4jx'; // [REEMPLAZAR] usuario real de KOOL Center
+  var CAL_EVENT = '';                    // Vacío = listado del perfil, para elegir qué reservar
+  var calLink = CAL_EVENT ? CAL_USER + '/' + CAL_EVENT : CAL_USER;
+
+  var host = document.getElementById('cal-inline');
+  var loader = host.querySelector('.cal-loader');
+
+  var hideLoader = function () {
+    if (host.querySelector('iframe') && loader) {
+      loader.remove();
+      loader = null;
+    }
+    if (host.querySelector('iframe')) host.classList.add('is-ready');
+  };
+
+  var showError = function () {
+    if (host.querySelector('iframe') || !loader) return;
+    loader.innerHTML =
+      '<p>No hemos podido cargar el calendario en este momento.<br>' +
+      'Escríbenos por <a href="https://wa.me/34600000000">WhatsApp</a> y lo vemos juntos.</p>';
+  };
+
+  (function (C, A, L) {
+    var p = function (a, ar) { a.q.push(ar); };
+    var d = C.document;
+    C.Cal = C.Cal || function () {
+      var cal = C.Cal, ar = arguments;
+      if (!cal.loaded) {
+        cal.ns = {}; cal.q = cal.q || [];
+        d.head.appendChild(d.createElement('script')).src = A;
+        cal.loaded = true;
       }
+      if (ar[0] === L) {
+        var api = function () { p(api, arguments); };
+        var namespace = ar[1];
+        api.q = api.q || [];
+        if (typeof namespace === 'string') {
+          cal.ns[namespace] = cal.ns[namespace] || api;
+          p(cal.ns[namespace], ar);
+          p(cal, ['initNamespace', namespace]);
+        } else { p(cal, ar); }
+        return;
+      }
+      p(cal, ar);
     };
+  })(window, 'https://app.cal.com/embed/embed.js', 'init');
 
-    Cal('init', 'kool', { origin: 'https://app.cal.com' });
-    Cal.ns.kool('ui', uiOptions);
-    Cal.ns.kool('inline', {
-      elementOrSelector: '#cal-inline',
-      calLink: baseLink,
-      layout: 'month_view'
-    });
-  })();
-  </script>
+  var uiOptions = {
+    hideEventTypeDetails: true,
+    layout: 'month_view',
+    theme: 'light',
+    cssVarsPerTheme: {
+      light: {
+        'cal-brand': '#c4694f',
+        'cal-brand-emphasis': '#a44f3b',
+        'cal-brand-text': '#ffffff',
+        'cal-brand-subtle': '#f2e4dc',
+        'cal-brand-accent': '#f2e4dc',
+        'cal-text': '#2a1d19',
+        'cal-text-emphasis': '#2a1d19',
+        'cal-text-subtle': '#8a766d',
+        'cal-text-muted': 'rgba(42, 29, 25, 0.55)',
+        'cal-text-inverted': '#ffffff',
+        'cal-bg': '#fbf6f3',
+        'cal-bg-emphasis': '#f2e4dc',
+        'cal-bg-subtle': '#f2e4dc',
+        'cal-bg-muted': '#ecd8ce',
+        'cal-bg-inverted': '#2a1d19',
+        'cal-border': 'rgba(74, 45, 36, 0.12)',
+        'cal-border-emphasis': 'rgba(74, 45, 36, 0.32)',
+        'cal-border-subtle': 'rgba(74, 45, 36, 0.1)',
+        'cal-border-muted': 'rgba(74, 45, 36, 0.07)',
+        'cal-border-booker': 'transparent',
+        'cal-border-booker-width': '0px',
+        radius: '12px'
+      }
+    }
+  };
+
+  Cal('init', 'kool', { origin: 'https://app.cal.com' });
+  Cal.ns.kool('ui', uiOptions);
+  Cal.ns.kool('inline', {
+    elementOrSelector: '#cal-inline',
+    calLink: calLink,
+    layout: 'month_view'
+  });
+
+  new MutationObserver(hideLoader).observe(host, { childList: true, subtree: true });
+  Cal.ns.kool('on', { action: 'linkReady', callback: hideLoader });
+  setTimeout(hideLoader, 1000);
+  setTimeout(showError, 20000);
+})();
+</script>
 </body>
 </html>

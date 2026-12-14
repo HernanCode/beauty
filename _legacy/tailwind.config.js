@@ -3,7 +3,7 @@
  * Los nombres siguen la ruta del token original para que cada clase sea trazable.
  */
 export default {
-  content: ['./index.html', './cal.html', './src/**/*.{js,html}'],
+  content: ['./a.html', './src/**/*.{js,html}'],
   theme: {
     screens: {
       sm: '640px',

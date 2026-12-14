@@ -1,135 +1,81 @@
 # KOOL Center · Espacio de formación y eventos
 
-Web de una página para **KOOL Center** (Manresa): un espacio de formación y
-eventos especializado en el sector beauty y abierto a cualquier disciplina.
-Incluye una página de reserva conectada a **Cal.com**.
+Web de **KOOL Center** (Manresa): home de una página y página de reserva conectada a **Cal.com**.
 
-**Fase 1 — Diseño web estático (sin WordPress).** El objetivo de esta fase es
-cerrar la dirección visual, la arquitectura de contenido y la maquetación de
-alta fidelidad. La conversión a plantilla editable de WordPress es la fase
-siguiente (ver `PLAN.md`).
+El sitio es **HTML estático autocontenido**: no hay que compilar ni instalar dependencias para publicarlo. Cada página lleva su CSS y su JS incrustados y comparte las fotos, fuentes y logos de `public/`.
 
 ## Stack
 
-- HTML5 semántico + CSS propio (Tailwind compilado con Vite).
-- GSAP + ScrollTrigger y Lenis para el movimiento.
-- Tipografía **Aeonik** (woff2, servida en local).
-- Identidad: negro `#111111`, terracota `#D79685`, blush `#EFD8CF` y blanco.
-
-## Instalación
-
-```bash
-npm install
-npm run dev       # http://localhost:5173
-npm run build     # genera /dist
-npm run preview   # sirve /dist en http://localhost:4173
-```
-
-Requiere Node 18+.
+- HTML5 semántico + CSS propio + JavaScript vanilla (todo inline en cada página).
+- Tipografía **Manrope** (Google Fonts), con Aeonik/Arial como respaldo.
+- Identidad: fondo cálido `#f3e9e4`, tinta `#2a1d19`, terracota `#c4694f`, tarjetas `#fbf6f3`.
+- Sin frameworks, sin build, sin dependencias locales.
 
 ## Estructura
 
 ```
-index.html                 Home (one-page editorial)
-cal.html                   Página de reserva con Cal.com
-tailwind.config.js         Tokens trasladados a theme.extend
-design-tokens.json         Fuente de verdad del sistema visual (v2, KOOL Center)
-src/styles.css             Variables, componentes y secciones
-src/cal.css                Estilos de la página de reserva
-src/js/main.js             Arranque + widget de WhatsApp
-src/js/motion.js           Lenis, reveals y parallax
-src/js/header.js           Header overlay/sólido + menú accesible
-src/js/carousel.js         Carrusel infinito (ratón, táctil y teclado)
-src/js/cal.js              Integración de Cal.com
-public/fonts/              Aeonik (Air, Light, Regular, Medium, Bold)
-public/media/              Fotografías optimizadas (WebP) del espacio
-public/media/logos/        Logotipo KOOL Center (versión negra y blanca)
-public/favicon.png
+index.html      Home de una página (hero, espacios, formación, tarifas, reserva…)
+cal.html        Página de reserva con el calendario de Cal.com
+public/         Fotos (WebP), fuentes y logos compartidos
+  favicon.png
+  fonts/
+  media/
+  media/logos/
+_legacy/        Versiones y flujo antiguos (no se publican, ver _legacy/README.md)
+_material_cliente/  Material original del cliente (no versionado)
+deploy/         Demos de WordPress/Cal.com ajenas al sitio publicado
 ```
 
-## Secciones de la home
+Todo el sitio usa rutas **relativas** (`./public/media/...`), así funciona igual en local, en GitHub Pages y en cualquier subcarpeta.
 
-1. Hero — “Un espacio para crecer” + etiqueta “Manresa · Formación y eventos”.
-2. El espacio — presentación + foto en arco.
-3. Manifiesto — terracota con pattern y datos concretos (`[COMPLETAR]` capacidad).
-4. Instalaciones — fotos editoriales con pies + línea “Incluye”.
-5. Formación beauty — full-bleed + disciplinas.
-6. Alquiler / usos — carrusel de tipos de espacio.
-7. Puestos — “¿Eres peluquero y todavía no tienes salón?”.
-8. Tarifas — reuniones, formaciones de peluquería y extras.
-9. Reserva — Cal.com, WhatsApp y ubicación.
+## Ver el sitio en local
 
-## Lenguaje visual
+No hace falta `npm install` ni `npm run dev`. Sirve la raíz del repositorio con cualquier servidor estático:
 
-- **Arcos** en dos puntos concretos (El espacio y Puestos), tomados de las
-  hornacinas del local.
-- **Pattern oficial** como fondo sutil en la sección de manifiesto.
-- **Contraste tipográfico** con Aeonik: Light frente a Bold en los titulares.
-- **Manifiesto en terracota** con datos concretos y `[COMPLETAR]` donde falta
-  información.
-- **Composición asimétrica** en Instalaciones, El espacio y Alquiler.
-- **Instalaciones editoriales**: fotos 4:5 con pies breves y una línea “Incluye”,
-  sin tabla numerada.
-- Datos (5 puestos, 2 lavacabezas, 75") integrados en el texto, no como
-  contadores protagonistas.
+```bash
+python3 -m http.server 8080
+# http://localhost:8080/
+```
 
-> El manifiesto usa el lema literal del brochure: *“Donde nacen los profesionales
-> que marcan tendencia.”* Los contenidos de la web se basan en el briefing del
-> mail y en el zip del cliente (brochure + manual), no en `PLAN.md`.
-
-## Identidad y contenidos
-
-La identidad (colores, Aeonik, logotipo, isotipo, pattern) y los contenidos
-provienen del zip del cliente (`_material_cliente/`):
-
-- `Entrega/Manual_KOOL_Center.pdf` — manual de identidad.
-- `Brochure.pdf` — contenidos, instalaciones y precios.
-- `PHOTO-*.jpg` — fotografías reales del espacio (usadas en la web).
-
-> La marca del material de *look* (“KOOL space”) es una exploración visual; la
-> web usa el logotipo y el naming oficiales **KOOL Center**.
-
-## Contenido pendiente (`[REEMPLAZAR]`)
-
-- Teléfono, email, horarios y redes sociales.
-- Número de **WhatsApp Business** (enlace `wa.me` y widget flotante).
-- Dominio definitivo (canonical, Open Graph y JSON-LD usan `koolcenter.example`).
-- Textos legales (aviso legal, privacidad, cookies).
-- Fotografías profesionales definitivas (las actuales son provisionales).
-
-## Cal.com
-
-`cal.html` embebe Cal.com con la paleta de la marca. Ahora mismo apunta al
-perfil de prueba `samuel-hernan-dvb4jx` y muestra una nota de “vista previa”.
-
-Para producción:
-
-1. Crear la cuenta de Cal.com del cliente y sus tipos de evento (reunión,
-   formación de peluquería, taller, formación de empresa).
-2. Sustituir `data-cal-base` en `cal.html`.
-3. En `src/js/cal.js`, cambiar `calLink: baseLink` por
-   `calLink: \`${baseLink}/${service.slug}\`` y ajustar los `slug` a los tipos de
-   evento reales.
-
-## Medios
-
-Las imágenes de `public/media/*.webp` están generadas y optimizadas desde las
-fotos del zip (recortes 16:9, 4:5 y 4:3). Cuando lleguen las fotografías
-profesionales, sustitúyelas manteniendo nombres, proporciones y `alt`, o ajusta
-los `width`/`height` del HTML. El bloque del mapa es un marcador de posición con
-enlace a Google Maps.
+Abre también `http://localhost:8080/cal.html`. El embed de Cal.com necesita un origen `http(s)`, por eso no se previsualiza bien abriendo el archivo con `file://`.
 
 ## Publicación
 
-- El sitio listo para publicar es el **`index.html` de la raíz** (junto a `cal.html`).
-  Es autosuficiente: estilos y scripts inline y las imágenes en `public/media/`.
-- **GitHub Pages**: Settings → Pages → Deploy from a branch → rama `main` →
-  carpeta **`/` (root)**.
-- `npm run build` sigue disponible para la app Vite (`dist/`), pero **ya no se
-  usa `/docs`**: se eliminó la copia publicada en `/docs` para evitar duplicados
-  y desajustes entre dos copias del sitio.
+GitHub Pages sirve **la raíz de la rama `main`** tal cual:
 
-## Próxima fase
+- `index.html` es la portada.
+- `.nojekyll` evita el procesado de Jekyll (necesario para `_legacy/` y rutas con `_`).
+- No hay paso de build: lo que hay en el repositorio es lo que se publica.
 
-Convertir esta maqueta en una **plantilla editable de WordPress**, manteniendo
-el diseño y conectando Cal.com y WhatsApp Business en producción.
+## Páginas
+
+### `index.html` — Home
+
+Secciones: hero fotográfico, presentación, espacios (bento), galería, formación beauty, puestos de peluquería, reseñas, tarifas (media jornada / jornada completa), FAQ, cierre de reserva y footer. El CTA **“Reservar online”** enlaza a `./cal.html`.
+
+Incluye selector ES/CA, menú a pantalla completa, carrusel, parallax y animaciones de scroll, todo con JS propio y respetando `prefers-reduced-motion`.
+
+### `cal.html` — Reserva
+
+Página centrada en la reserva: logo y enlace de vuelta, una línea discreta de precios, el embed de Cal.com como protagonista y un pie con dirección, horario y “Cómo llegar”.
+
+- La cuenta y el evento se definen al inicio del `<script>`: `CAL_USER` y `CAL_EVENT`.
+- Con `CAL_EVENT` vacío se muestra el listado del perfil para que el usuario elija qué reservar; con un slug (`sala-privada`, `sala-equipada`, `formacion-beauty`…) se abre ese evento directamente.
+- La paleta del embed se define en `uiOptions.cssVarsPerTheme` dentro del `<script>` de la propia página (tema claro y `cal-brand` terracota).
+
+Para producción:
+
+1. Confirmar el usuario real de Cal.com en `CAL_USER`.
+2. Revisar los tipos de evento y sus slugs en Cal.com.
+3. Opcional: fijar `CAL_EVENT` a un evento concreto; dejar `''` para mostrar el listado.
+
+## Contenido pendiente (`[REEMPLAZAR]`)
+
+- Teléfono, email, horarios definitivos y redes sociales (ahora hay un WhatsApp de ejemplo `34600000000`).
+- Dominio definitivo (`koolcenter.example` en canonical/Open Graph/JSON-LD).
+- Textos legales (aviso legal, privacidad, cookies).
+- Sustituir la cuenta de prueba de Cal.com por la del cliente.
+
+## Histórico
+
+Las propuestas anteriores (`a.html`, `propuesta-b.html`, `propuesta-c.html`, `KOOL_Center_Proposta_2_Revista.html`), los tokens v2 y el flujo con Vite/Tailwind están archivados en **`_legacy/`**. No forman parte del sitio ni de la publicación.

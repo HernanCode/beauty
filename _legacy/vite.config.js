@@ -11,8 +11,7 @@ export default defineConfig({
     cssCodeSplit: false,
     rollupOptions: {
       input: {
-        main: resolve(process.cwd(), 'index.html'),
-        cal: resolve(process.cwd(), 'cal.html'),
+        legacy: resolve(process.cwd(), 'a.html'),
       },
     },
   },
